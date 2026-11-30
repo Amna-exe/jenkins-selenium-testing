@@ -27,8 +27,12 @@ text_box.send_keys("Hello Selenium!")
 submit_button = driver.find_element(By.TAG_NAME, "button")
 submit_button.click()
 
-# 7. Retrieve the resulting message
-message = driver.find_element(By.ID, "message")
+
+# 7. Wait for result
+message = WebDriverWait(driver, 10).until(
+    EC.presence_of_element_located((By.ID, "message"))
+)
+
 print("Result:", message.text)
 
 # 8. Close the browser session
