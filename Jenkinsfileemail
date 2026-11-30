@@ -32,6 +32,11 @@ pipeline {
                 }
             }
         }
+   stage('Email Notification') {
+            steps {
+                echo 'QA email notification will be sent after pipeline completion.'
+            }
+        }
     }
 
     post {
