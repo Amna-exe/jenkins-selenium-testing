@@ -35,6 +35,7 @@ def test_web_form():
         assert message.text == "Received!"
 
         print("Test Passed!")
+        print("Test succesful")
 
     finally:
         # Close browser session
