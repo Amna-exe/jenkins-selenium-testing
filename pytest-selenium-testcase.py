@@ -29,7 +29,7 @@ def test_web_form():
         submit_button.click()
 
         # Retrieve resulting message
-        message = driver.find_element(By.ID, "message")
+        message = driver.find_element(By.ID, "message1")
 
         # Verify expected result
         assert message.text == "Received!"
