@@ -3,7 +3,6 @@ pipeline {
     agent any
 
     stages {
-
         stage('Checkout') {
             steps {
                 checkout scm
@@ -27,14 +26,15 @@ pipeline {
                 dir('selenium-project') {
                     sh '''
                         . selenium-env/bin/activate
-
-                        # Create reports directory
                         mkdir -p reports
-
-                        # Execute pytest
                         pytest -v --junitxml=reports/results.xml test-suite/
                     '''
                 }
+            }
+        }
+   stage('Email Notification') {
+            steps {
+                echo 'QA email notification will be sent after pipeline completion.'
             }
         }
     }
@@ -44,6 +44,27 @@ pipeline {
             dir('selenium-project') {
                 junit allowEmptyResults: true,
                       testResults: 'reports/results.xml'
+
+                emailext(
+                    to: 'm.amnafarooq@gmail.com',
+                    subject: "Selenium Test Results: ${currentBuild.currentResult} - ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+                    body: """
+Hello QA Team,
+
+The Selenium test execution has completed.
+
+Build Status: ${currentBuild.currentResult}
+Project: ${env.JOB_NAME}
+Build Number: ${env.BUILD_NUMBER}
+
+Please visit the following link to view the build details and test results:
+
+${env.BUILD_URL}
+
+Regards,
+Jenkins CI/CD Pipeline
+"""
+                )
             }
         }
     }
