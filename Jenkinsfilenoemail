@@ -57,6 +57,9 @@ Build Status: ${currentBuild.currentResult}
 Project: ${env.JOB_NAME}
 Build Number: ${env.BUILD_NUMBER}
 
+Total Tests: ${currentBuild.getPreviousBuild() == null ? 'See Jenkins report' : 'See Jenkins report'}
+
+
 Please visit the following link to view the build details and test results:
 
 ${env.BUILD_URL}
